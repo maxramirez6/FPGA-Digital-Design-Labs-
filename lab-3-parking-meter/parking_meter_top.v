@@ -1,0 +1,27 @@
+`timescale 1ns/1ps
+module parking_meter_top #(
+    parameter integer USE_CLA=0,
+    parameter integer DEBOUNCE_CYCLES=1000000,
+    parameter integer SECOND_CYCLES=100000000,
+    parameter integer SCAN_CYCLES=100000,
+    parameter integer HALF_SECOND_CYCLES=50000000
+)(
+    input wire clk100Mhz, rst, set15_switch,
+    input wire [3:0] buttons,
+    output wire [7:0] anode,
+    output wire [6:0] cathode,
+    output wire DP, overflow
+);
+    wire [3:0] coin_pulse;
+    wire set15_pulse, next_zero, expired;
+    wire [1:0] command;
+    wire [9:0] credit, seconds;
+    input_module #(.DEBOUNCE_CYCLES(DEBOUNCE_CYCLES)) u_input
+        (clk100Mhz,rst,buttons,set15_switch,coin_pulse,set15_pulse);
+    meter_controller #(.SECOND_CYCLES(SECOND_CYCLES)) u_controller
+        (clk100Mhz,rst,coin_pulse,set15_pulse,next_zero,command,credit,expired);
+    meter_datapath #(.USE_CLA(USE_CLA)) u_datapath
+        (clk100Mhz,rst,command,credit,seconds,next_zero,overflow);
+    output_module #(.SCAN_CYCLES(SCAN_CYCLES),.HALF_SECOND_CYCLES(HALF_SECOND_CYCLES)) u_output
+        (clk100Mhz,rst,seconds,expired,anode,cathode,DP);
+endmodule
