@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+// Keep display refresh independent of the one-second countdown. Fast scanning makes separate decimal positions appear together.
 module output_module #(
     parameter integer SCAN_CYCLES = 100000,
     parameter integer HALF_SECOND_CYCLES = 50000000

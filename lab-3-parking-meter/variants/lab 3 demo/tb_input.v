@@ -1,5 +1,6 @@
 `timescale 1ns/1ps
 // Count one-clock pulses to verify bounce rejection, held inputs, and rearming.
+// Drive timed button and switch changes and observe the events that would reach the controller.
 module tb_input;
  reg clk=0,rst=1,sw=0;
  reg [3:0] buttons=0;

@@ -1,6 +1,7 @@
 `timescale 1ns/1ps
 // Unrolled double dabble. No division or remainder operators.
 // Combinational module: rst clears its output; it has no storage to reset.
+// Convert the binary time to decimal digits before scanning the display. Each nibble represents one position.
 module binary_to_bcd(input wire rst, input wire [9:0] binary,
                      output reg [11:0] bcd);
     integer i;

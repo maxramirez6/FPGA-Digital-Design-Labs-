@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+// Turn board controls into individual events. A held coin button should credit the meter once per press.
 module input_module #(parameter integer DEBOUNCE_CYCLES = 1000000)(
     input wire clk100Mhz, rst,
     input wire [3:0] buttons,
@@ -23,6 +24,7 @@ module input_module #(parameter integer DEBOUNCE_CYCLES = 1000000)(
     // A clean high paired with a previous low gives one clock of pulse.
     // Holding the input high makes both samples high, ending the pulse.
     // A clean release rearms the detector for the next press or switch flip.
+    // Compare the stable level with its previous sample. Only a low-to-high change produces a credit.
     assign coin_pulse = rst ? 4'b0 : clean[3:0] & ~previous[3:0];
     assign set15_pulse = !rst && clean[4] && !previous[4];
 endmodule

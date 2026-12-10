@@ -1,6 +1,7 @@
 `timescale 1ns/1ps
 // This module wires together input conditioning, control, time storage, and display.
 // The physical clock stays at 100 MHz. Counters inside the blocks set the slower intervals.
+// Trace a press from input conditioning through the controller and seconds register to the seven-segment driver.
 module parking_meter_top #(
     parameter integer USE_CLA=0,
     parameter integer DEBOUNCE_CYCLES=1000000,

@@ -11,6 +11,7 @@
 // Additional Comments: Follow the stage waveform row through each test below.
 //////////////////////////////////////////////////////////////////////////////////
 
+// Exercise the connected meter through its external ports so the input, timing and display logic run together.
 module tb_top;
 
 // Clock and physical controls driven by this testbench.

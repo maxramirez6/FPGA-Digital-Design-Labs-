@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+// Exercise the meter's arithmetic circuitry in simulation before connecting it to physical inputs and outputs.
 module tb_arithmetic;
  reg rst=1;
  reg [15:0] a=0,b=0;

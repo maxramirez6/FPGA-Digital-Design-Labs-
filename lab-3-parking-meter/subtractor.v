@@ -20,6 +20,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
+// This cell computes a difference bit and a borrow request for the column immediately to its left.
 module subtractor
 (
         // Inputs of one 1-bit stage. In the top module these connect to
