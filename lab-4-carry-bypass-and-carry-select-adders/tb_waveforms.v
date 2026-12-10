@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+// Start representative widths and architectures together to capture comparable carry behavior in one simulation.
 module tb_waveforms;
 initial begin $dumpfile("representative.vcd"); $dumpvars(0,tb_waveforms); end
 wave_case #(16,0) cba_16();
@@ -12,6 +13,7 @@ wave_case #(60,2) vwcsa_60();
 wave_case #(130,2) vwcsa_130();
 initial begin #161; $display("REPRESENTATIVE WAVEFORMS PASS"); $finish; end
 endmodule
+// Apply one sequence of operand pairs to the selected architecture and compare the complete result before the next vector.
 module wave_case #(parameter N=16,TYPE=0)();
 reg [N-1:0] A=0,B=0; reg Cin=0;
 wire [N-1:0] Sum; wire Cout; reg [N:0] expected;

@@ -1,6 +1,7 @@
 `timescale 1ns / 1ps
 
 // Carry bypass adder: N must be a positive multiple of 4.
+// Each block computes a local ripple carry; the bypass selector can pass the incoming carry directly across the block.
 module cba #(parameter N = 60)(
     input [N-1:0] A, B,
     input Cin,
@@ -8,6 +9,7 @@ module cba #(parameter N = 60)(
     output Cout
 );
     wire [N/4:0] carry;
+    // Seed the first stage with the external carry so the design also supports add-with-carry.
     assign carry[0] = Cin;
     assign Cout = carry[N/4];
 
@@ -17,6 +19,7 @@ module cba #(parameter N = 60)(
             wire ripple_cout, propagate;
             adder4 block_adder(.A(A[4*i +: 4]), .B(B[4*i +: 4]),
                 .Cin(carry[i]), .Sum(Sum[4*i +: 4]), .Cout(ripple_cout));
+            // The reduction AND is high only if every bit passes a carry through this block.
             assign propagate = &(A[4*i +: 4] ^ B[4*i +: 4]);
             assign carry[i+1] = propagate ? carry[i] : ripple_cout;
         end
@@ -25,6 +28,7 @@ endmodule
 
 // Implementation top: input registers -> 60-bit adder -> output registers.
 // An input sampled on one rising edge produces its output on the next edge.
+// Input and output registers bracket the carry-bypass logic so Vivado can measure the register-to-register setup path.
 module cba_registered(
     input clk,
     input [59:0] A, B,
@@ -47,6 +51,7 @@ module cba_registered(
 endmodule
 
 // Separate board top: SW15:8 = A, SW7:0 = B, LED8 = carry.
+// The sixteen switches supply two eight-bit operands. Eight LEDs show the sum and a ninth shows overflow into bit 8.
 module cba_board(input [15:0] SW, output [15:0] LED);
     cba #(8) core(.A(SW[15:8]), .B(SW[7:0]), .Cin(1'b0),
                  .Sum(LED[7:0]), .Cout(LED[8]));

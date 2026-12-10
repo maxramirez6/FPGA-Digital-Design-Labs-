@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+// Exercise carry selection across unequal stage widths and check the complete output.
 module tb_vwcsa;
 wire [5:0] done,failed;
 adder_check #(4,2) n4(done[0],failed[0]);

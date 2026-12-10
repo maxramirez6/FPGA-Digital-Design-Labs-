@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+// Drive the board wrapper with switch patterns and check how the sum and carry appear on the LEDs.
 module tb_board;
 reg [15:0] SW; wire [15:0] LED; reg [8:0] expected;
 integer a,b; cba_board dut(SW,LED);

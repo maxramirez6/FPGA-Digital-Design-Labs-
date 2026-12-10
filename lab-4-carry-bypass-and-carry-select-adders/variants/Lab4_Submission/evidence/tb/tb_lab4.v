@@ -1,6 +1,7 @@
 `timescale 1ns / 1ps
 
 // Simulation source only. Select tb_lab4 to check every required width.
+// Run the adder checks from a common simulation top so a failure can be traced to the relevant architecture.
 module tb_lab4;
     initial begin #100000; $fatal(1,"Watchdog timeout"); end
     wire [21:0] done, failed;
@@ -29,6 +30,7 @@ module tb_lab4;
 endmodule
 
 // TYPE: 0 = CBA, 1 = CSA, 2 = VWCSA.
+// Apply the same arithmetic reference to the selected design and width; include the carry bit in the comparison.
 module adder_check #(parameter N = 60, TYPE = 0)(
     output reg done, failed
 );
@@ -104,6 +106,7 @@ module adder_check #(parameter N = 60, TYPE = 0)(
 endmodule
 
 // Check all three wrappers against the previous rising edge's input sample.
+// Check the registered wrappers at clock boundaries so the expected result is aligned with the sampled inputs.
 module registered_check(output reg done, failed);
     reg clk = 0;
     reg [59:0] A, B;
