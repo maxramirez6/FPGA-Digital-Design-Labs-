@@ -6,17 +6,18 @@ module debouncer #(parameter integer STABLE_CYCLES = 1000000)(
     output reg o_sig_debounced
 );
     localparam integer W = (STABLE_CYCLES <= 1) ? 1 : $clog2(STABLE_CYCLES);
-    // The two flip-flops synchronize a board input before the stability check.
     (* ASYNC_REG = "TRUE" *) reg meta, sync;
     reg [W-1:0] count;
+    // Initialize both synchronizer stages and the stable-level counter at power-up.
+    initial begin meta=0; sync=0; count=0; o_sig_debounced=0; end
     always @(posedge clk100Mhz) begin
         if (rst) begin
             meta <= 0; sync <= 0; count <= 0; o_sig_debounced <= 0;
         end else begin
+            // Synchronize the pin before qualifying a press or release.
             meta <= i_sig;
             sync <= meta;
-            // Start over when the synchronized input returns to the current clean level.
-            // Accept a changed level only after STABLE_CYCLES consecutive samples.
+            // Accept a new level only after STABLE_CYCLES consecutive differing samples.
             if (sync == o_sig_debounced) count <= 0;
             else if (count == STABLE_CYCLES-1) begin
                 o_sig_debounced <= sync;
@@ -25,3 +26,4 @@ module debouncer #(parameter integer STABLE_CYCLES = 1000000)(
         end
     end
 endmodule
+
