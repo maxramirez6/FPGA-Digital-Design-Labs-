@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+// Drive the board wrapper through its switches and buttons and observe product and status outputs.
 module tb_board;
     reg clk=0,c=0,u=0;
     reg [15:0] sw=16'hf307;

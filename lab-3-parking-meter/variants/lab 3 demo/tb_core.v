@@ -1,6 +1,7 @@
 `timescale 1ns/1ps
 // Test controller and datapath directly against an independent reference timer.
 // Run with USE_CLA=0 and USE_CLA=1 to check both arithmetic paths.
+// Exercise the meter controller and datapath together and observe the stored time after each command.
 module tb_core;
  parameter integer USE_CLA=0;
  localparam integer PERIOD=8;

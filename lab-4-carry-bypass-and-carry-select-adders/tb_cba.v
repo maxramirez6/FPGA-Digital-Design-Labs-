@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+// Exercise carry bypass and local carry generation against the expected arithmetic result.
 module tb_cba;
 wire [6:0] done,failed;
 adder_check #(4,0) n4(done[0],failed[0]);

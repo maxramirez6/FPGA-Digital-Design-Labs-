@@ -1,6 +1,7 @@
 `timescale 1ns/1ps
 // Four-bit group lookahead plus lookahead between all four groups.
 // No arithmetic '+' operator in the adder datapath.
+// A carry can cross a four-bit group when every bit propagates it. Group generate and propagate determine the next group carry.
 module cla16(input wire rst, input wire [15:0] a, b,
              output wire [15:0] sum, output wire cout);
     wire [15:0] p = a ^ b;

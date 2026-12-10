@@ -1,5 +1,6 @@
 `timescale 1ns / 1ps
 
+// A four-bit unsigned subtraction keeps the low four difference bits and exposes the final borrow separately.
 module subtractor_4bit (
     input  wire [3:0] A,
     input  wire [3:0] B,

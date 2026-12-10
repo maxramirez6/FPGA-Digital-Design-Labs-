@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+// Exercise the connected meter through its external ports so the input, timing and display logic run together.
 module tb_top;
  reg clk=0,rst=1,sw=0;
  reg [3:0] buttons=0;

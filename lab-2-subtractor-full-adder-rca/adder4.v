@@ -20,6 +20,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
+// Follow the carry from the least significant stage upward. The sum bits stay in their original columns.
 module adder4
 (
         // Four-bit operands; bit 0 is the least significant bit.

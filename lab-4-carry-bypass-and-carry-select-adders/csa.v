@@ -1,6 +1,7 @@
 `timescale 1ns / 1ps
 
 // One carry-select stage, reused by CSA and VWCSA.
+// Compute two candidate additions in parallel. The actual carry input selects both the sum bits and the outgoing carry.
 module carry_select_stage #(parameter K = 4)(
     input [K-1:0] A, B,
     input Cin,
@@ -16,6 +17,7 @@ module carry_select_stage #(parameter K = 4)(
 endmodule
 
 // N must be a positive multiple of 4.
+// A chain of fixed-width carry-select stages reduces the work that must wait for the previous stage's carry.
 module csa #(parameter N = 60)(
     input [N-1:0] A, B,
     input Cin,
@@ -23,6 +25,7 @@ module csa #(parameter N = 60)(
     output Cout
 );
     wire [N/4:0] carry;
+    // Seed the first stage with the external carry so the design also supports add-with-carry.
     assign carry[0] = Cin;
     assign Cout = carry[N/4];
 
@@ -37,6 +40,7 @@ module csa #(parameter N = 60)(
 endmodule
 
 // Input sampled on edge t appears at the output on edge t+1.
+// Capture operands on one edge and the selected sum on the following edge for a synchronous timing comparison.
 module csa_registered(
     input clk,
     input [59:0] A, B,

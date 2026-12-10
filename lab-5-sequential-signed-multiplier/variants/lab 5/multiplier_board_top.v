@@ -1,3 +1,4 @@
+// Bridge physical controls to the core: sample the switches, filter button levels and send one start event per press.
 module multiplier_board_top #(parameter STABLE_CYCLES=1000000)(
     input CLK100MHZ,BTNC,BTNU, input [15:0] SW,
     output [15:0] LED, output LED16_G,LED16_R);
@@ -5,6 +6,7 @@ module multiplier_board_top #(parameter STABLE_CYCLES=1000000)(
     wire pressed, reset;
     reg previous=0;
     // Detect one rising edge so holding the button launches only once.
+    // A stable held button stays high, but the core sees start only on its rising edge.
     wire start = pressed && !previous;
     // Double-sample the switch bank before the core captures its operands.
     always @(posedge CLK100MHZ) begin

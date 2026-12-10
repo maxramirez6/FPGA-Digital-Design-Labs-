@@ -1,3 +1,4 @@
+// Schedule operand loading, eight magnitude updates and a final product write. The flags tell the caller when a result is valid.
 module multiplier_controller(input clk, reset, start, last, output load, step, done, busy, output reg done_flag);
     localparam IDLE=2'd0, RUN=2'd1, DONE=2'd2;
     reg [1:0] state;
@@ -5,6 +6,7 @@ module multiplier_controller(input clk, reset, start, last, output load, step, d
     assign busy = state != IDLE;
     assign load = !reset && state == IDLE && start;
     assign step = !reset && state == RUN;
+    // DONE enables the product register for one edge; done_flag remembers completion afterward.
     assign done = !reset && state == DONE;
     always @(posedge clk) begin
         if (reset) begin

@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+// Exercise the meter controller and datapath together and observe the stored time after each command.
 module tb_core;
  parameter integer USE_CLA=0;
  localparam integer PERIOD=8;

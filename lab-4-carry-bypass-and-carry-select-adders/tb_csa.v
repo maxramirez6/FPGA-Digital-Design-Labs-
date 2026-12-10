@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+// Exercise the fixed-width carry-select design with operand patterns that change the carry decision.
 module tb_csa;
 wire [6:0] done,failed;
 adder_check #(4,1) n4(done[0],failed[0]);

@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+// Compute a candidate balance before the clock edge, then store it. The controller can test the candidate for expiration.
 module meter_datapath #(parameter integer USE_CLA = 0)(
     input wire clk100Mhz, rst,
     input wire [1:0] command,
@@ -33,6 +34,7 @@ module meter_datapath #(parameter integer USE_CLA = 0)(
         endcase
     end
     // Feed the computed zero result back to the controller before the clock edge.
+    // Report the upcoming balance so the state and the stored seconds agree immediately after the edge.
     assign next_zero = (next_seconds == 0);
     always @(posedge clk100Mhz) begin
         if (rst) begin seconds <= 0; overflow <= 0; end

@@ -1,3 +1,4 @@
+// Multiply magnitudes one multiplier bit per cycle; remember the sign and apply it when writing the product.
 module multiplier_datapath(input clk, reset, load, step, done, input [7:0] A,B, output last, output reg [15:0] P);
     reg [15:0] M, ACC;
     reg [7:0] Q;
@@ -7,6 +8,7 @@ module multiplier_datapath(input clk, reset, load, step, done, input [7:0] A,B, 
     function [8:0] magnitude(input [7:0] operand);
         reg [8:0] extended;
         begin
+            // The extra sign bit lets the magnitude conversion represent +128 when the input is -128.
             extended = {operand[7],operand};
             magnitude = operand[7] ? -extended : extended;
         end
@@ -22,6 +24,7 @@ module multiplier_datapath(input clk, reset, load, step, done, input [7:0] A,B, 
             ACC <= 0; count <= 0; neg <= A[7] ^ B[7];
         end else if (step) begin
             // The low multiplier bit selects whether to add the current shifted M.
+            // Bit zero selects this partial product. Nonblocking updates use the pre-edge values of M and Q.
             if (Q[0]) ACC <= ACC + M;
             // Shift both registers after using their pre-edge values for this iteration.
             M <= M << 1;

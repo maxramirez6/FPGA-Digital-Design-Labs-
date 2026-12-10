@@ -20,6 +20,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
+// One bit of a ripple adder. The sum is the low bit of A + B + Cin; the carry feeds the next bit.
 module adder_1
 (
         // One bit from each addend and the carry entering this bit position.

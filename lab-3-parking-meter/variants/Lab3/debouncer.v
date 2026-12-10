@@ -1,3 +1,4 @@
+// Present a stable button level to downstream logic so contact bounce cannot repeatedly trigger the same action.
 module debouncer (clk100Mhz, rst, i_sig, o_sig_debounced);
 
    input clk100Mhz;          

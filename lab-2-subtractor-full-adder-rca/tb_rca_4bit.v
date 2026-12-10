@@ -1,5 +1,6 @@
 `timescale 1ns / 1ps
 
+// Drive the RCA, allow its wires to settle, then check the sum and final carry together against a five-bit result.
 module tb_rca_4bit;
     reg  [3:0] A, B;
     reg        Cin;

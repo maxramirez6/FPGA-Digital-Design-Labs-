@@ -1,4 +1,5 @@
 //Active low 1-digit 7 seg displayer
+// Translate a decimal digit into the segment pattern needed to draw it on the board.
 module bcd_seven_1digit(bcd, seven);
     input [3:0] bcd;
     output reg [7:1] seven;
@@ -23,6 +24,7 @@ module bcd_seven_1digit(bcd, seven);
     end
 endmodule
 
+// Drive several digits through shared segment lines by enabling one position at a time.
 module bcd_seven_4digit(clk100Mhz, rst, display, anode, cathode, DP,flash_flag);
     input clk100Mhz, rst;
     input [12:0] display;

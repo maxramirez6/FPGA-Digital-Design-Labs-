@@ -1,6 +1,7 @@
 `timescale 1ns/1ps
 // Adapted from the provided two-flop synchronizer/debouncer interface.
 // Require a continuous stable interval instead of a wrapping 4-bit counter.
+// Present a stable button level to downstream logic so contact bounce cannot repeatedly trigger the same action.
 module debouncer #(parameter integer STABLE_CYCLES = 1000000)(
     input wire clk100Mhz, rst, i_sig,
     output reg o_sig_debounced

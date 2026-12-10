@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+// Exercise the display driver over time. Digit enables and segment patterns together determine what a person sees.
 module tb_output;
  reg clk=0,rst=1,expired=0;
  reg [9:0] seconds=483;

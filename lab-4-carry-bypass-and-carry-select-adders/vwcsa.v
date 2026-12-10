@@ -1,6 +1,7 @@
 `timescale 1ns / 1ps
 
 // N must end on a complete stage: 4, 9, 15, 22, 30, ..., 60, ..., 130.
+// Later carry-select stages span more bits. Their candidate sums can develop while the incoming carry traverses earlier stages.
 module vwcsa #(parameter N = 60)(
     input [N-1:0] A, B,
     input Cin,
@@ -24,6 +25,7 @@ module vwcsa #(parameter N = 60)(
 
     localparam S = stage_count(N);
     wire [S:0] carry;
+    // Seed the first stage with the external carry so the design also supports add-with-carry.
     assign carry[0] = Cin;
     assign Cout = carry[S];
 
@@ -31,6 +33,7 @@ module vwcsa #(parameter N = 60)(
     generate
         for (i = 0; i < S; i = i + 1) begin : stages
             localparam K = 4 + i;
+            // LOW is the sum of the earlier stage widths (4, 5, ...); this stage starts immediately above them.
             localparam LOW = i*(i+7)/2;
             carry_select_stage #(K) stage_adder(
                 A[LOW +: K], B[LOW +: K], carry[i],
@@ -40,6 +43,7 @@ module vwcsa #(parameter N = 60)(
 endmodule
 
 // Input sampled on edge t appears at the output on edge t+1.
+// Register both sides of the variable-width adder so the timed path uses the same boundaries as the other architectures.
 module vwcsa_registered(
     input clk,
     input [59:0] A, B,

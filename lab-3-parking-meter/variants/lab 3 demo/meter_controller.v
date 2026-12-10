@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+// Choose the operation for this cycle. The datapath owns the seconds register; this controller supplies its command and credit.
 module meter_controller #(parameter integer SECOND_CYCLES = 100000000)(
     input wire clk100Mhz, rst,
     input wire [3:0] coin_pulse,
@@ -21,6 +22,7 @@ module meter_controller #(parameter integer SECOND_CYCLES = 100000000)(
         command = 0; credit = 0;
         // After reset handling in the clocked blocks, action priority is load 15,
         // then a coin, then an active countdown tick, then hold.
+        // The preset wins over a simultaneous coin, and a coin wins over the one-second decrement.
         if(set15_pulse) command = 1;
         else if(|coin_pulse) begin
             command = 2;

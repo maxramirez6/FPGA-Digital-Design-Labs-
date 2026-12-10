@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+// Trace a press from input conditioning through the controller and seconds register to the seven-segment driver.
 module parking_meter_top #(
     parameter integer USE_CLA=0,
     parameter integer DEBOUNCE_CYCLES=1000000,

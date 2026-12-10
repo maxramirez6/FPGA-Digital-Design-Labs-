@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+// Compare the core with signed reference products and check when the busy and completion signals change.
 module tb_core;
     reg clk=0, reset=1, start=0;
     reg [7:0] A=0,B=0;

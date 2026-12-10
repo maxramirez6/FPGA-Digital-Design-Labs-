@@ -2,6 +2,7 @@
 
 // 1-bit full subtractor derived from the truth table.
 // Computes Diff and Bout for A - B - Bin without using '-'.
+// Subtract B and the incoming borrow from A. A negative one-bit result borrows two from the next column.
 module full_subtractor (
     input  wire A,
     input  wire B,
