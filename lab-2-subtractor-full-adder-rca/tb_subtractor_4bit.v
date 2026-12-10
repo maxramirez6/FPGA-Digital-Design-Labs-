@@ -1,5 +1,6 @@
 `timescale 1ns / 1ps
 
+// Exercise the four-bit subtractor and inspect the difference and borrow together so wraparound is visible.
 module tb_subtractor_4bit;
     reg  [3:0] A, B;
     reg        Bin;

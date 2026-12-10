@@ -20,6 +20,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
+// Follow the carry from the least significant stage upward. The sum bits stay in their original columns.
 module adder4
 (
         // These buses appear as A[3:0] and B[3:0] in the waveform.

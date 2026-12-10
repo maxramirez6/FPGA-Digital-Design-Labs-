@@ -1,5 +1,6 @@
 `timescale 1ns / 1ps
 
+// Four full adders form a single combinational path. A change in bit 0 can affect the carry out of bit 3.
 module rca_4bit (
     input  wire [3:0] A,
     input  wire [3:0] B,

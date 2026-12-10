@@ -20,6 +20,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
+// One bit of a ripple adder. The sum is the low bit of A + B + Cin; the carry feeds the next bit.
 module adder_1
 (
         // In a waveform, these are the inputs of each 1-bit full-adder stage.

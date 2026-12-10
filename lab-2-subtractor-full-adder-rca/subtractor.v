@@ -20,6 +20,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
+// This cell computes a difference bit and a borrow request for the column immediately to its left.
 module subtractor
 (
         // One bit from each operand and the borrow entering this bit position.
